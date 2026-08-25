@@ -1,0 +1,1065 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PIXEL | CLICK IN. ENTER OUR WORLD.</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Press+Start+2P&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #08080f;
+      color: white;
+      font-family: 'Orbitron', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 35px 35px;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(126,66,255,.22), transparent 30%),
+        radial-gradient(circle at 80% 60%, rgba(255,60,180,.13), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(0,170,255,.12), transparent 35%);
+      z-index: -1;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 20px 6%;
+
+      background: rgba(8,8,15,.82);
+      backdrop-filter: blur(15px);
+
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav-logo {
+      font-family: 'Press Start 2P', monospace;
+      color: #b46cff;
+      font-size: 18px;
+      text-shadow: 0 0 15px #8a42ff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      transition: .25s;
+    }
+
+    nav a:hover {
+      color: #c47cff;
+      text-shadow: 0 0 10px #9b45ff;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+
+      padding: 120px 20px 60px;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .pixel-small {
+      font-family: 'Press Start 2P', monospace;
+      color: #c77dff;
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(48px,12vw,130px);
+      letter-spacing: 8px;
+
+      background: linear-gradient(
+        90deg,
+        #7c3cff,
+        #d86cff,
+        #ff5bc8,
+        #6cceff
+      );
+
+      -webkit-background-clip: text;
+      color: transparent;
+
+      filter: drop-shadow(0 0 20px rgba(160,70,255,.5));
+    }
+
+    .hero p {
+      margin-top: 30px;
+      color: #bcb8ca;
+      letter-spacing: 4px;
+      font-size: 13px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 16px 28px;
+
+      color: white;
+      text-decoration: none;
+
+      border: 1px solid #a64cff;
+      background: rgba(150,50,255,.12);
+
+      box-shadow:
+        0 0 15px rgba(160,60,255,.3),
+        inset 0 0 15px rgba(160,60,255,.08);
+
+      transition: .3s;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-4px);
+      background: #9a42ff;
+      box-shadow: 0 0 30px #9a42ff;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 110px 7%;
+    }
+
+    .section-title {
+      font-family: 'Press Start 2P', monospace;
+      color: #bd72ff;
+      font-size: clamp(20px,4vw,34px);
+      margin-bottom: 25px;
+    }
+
+    .section-subtitle {
+      color: #9d99aa;
+      max-width: 700px;
+      line-height: 1.8;
+      margin-bottom: 55px;
+    }
+
+    /* ABOUT */
+
+    .about-box {
+      border: 1px solid rgba(190,100,255,.3);
+      padding: 40px;
+
+      background: rgba(20,15,35,.55);
+
+      box-shadow:
+        0 0 40px rgba(130,50,255,.08),
+        inset 0 0 40px rgba(130,50,255,.04);
+    }
+
+    .about-box p {
+      color: #d2cedc;
+      line-height: 2;
+      margin-bottom: 18px;
+    }
+
+    .color {
+      color: #bd72ff;
+      font-weight: bold;
+    }
+
+    /* MEMBERS */
+
+    #members {
+      background: rgba(255,255,255,.015);
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 22px;
+    }
+
+    .member {
+      position: relative;
+      padding: 28px 22px;
+      min-height: 460px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,.055),
+          rgba(255,255,255,.015)
+        );
+
+      border: 1px solid rgba(255,255,255,.1);
+
+      transition: .35s;
+      overflow: hidden;
+    }
+
+    .member::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+
+      top: -80px;
+      right: -80px;
+
+      background: var(--member-color);
+      filter: blur(60px);
+      opacity: .25;
+    }
+
+    .member:hover {
+      transform: translateY(-10px);
+      border-color: var(--member-color);
+
+      box-shadow:
+        0 15px 40px rgba(0,0,0,.35),
+        0 0 25px var(--member-glow);
+    }
+
+    .member-number {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      color: var(--member-color);
+      margin-bottom: 35px;
+    }
+
+    .member-initial {
+      width: 90px;
+      height: 90px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      margin-bottom: 25px;
+
+      font-family: 'Press Start 2P', monospace;
+      font-size: 28px;
+
+      color: var(--member-color);
+
+      border: 2px solid var(--member-color);
+      box-shadow: 0 0 25px var(--member-glow);
+
+      background: rgba(0,0,0,.3);
+    }
+
+    .member h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .real-name {
+      color: #aaa5b5;
+      font-size: 10px;
+      margin-bottom: 18px;
+    }
+
+    .member-role {
+      color: var(--member-color);
+      font-size: 12px;
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+
+    .member-info {
+      list-style: none;
+      color: #aaa5b5;
+      font-size: 11px;
+      line-height: 2.2;
+    }
+
+    .member-info strong {
+      color: #ddd8e8;
+    }
+
+    /* KARKAR */
+
+    .karkar {
+      --member-color: #59bfff;
+      --member-glow: rgba(70,180,255,.5);
+    }
+
+    .new-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+
+      padding: 7px 9px;
+
+      font-size: 8px;
+      font-family: 'Press Start 2P', monospace;
+
+      color: #07101a;
+      background: #59bfff;
+
+      box-shadow: 0 0 15px rgba(80,190,255,.6);
+    }
+
+    /* MUSIC */
+
+    .music-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .music-card {
+      padding: 35px;
+      border: 1px solid rgba(190,100,255,.25);
+      background: rgba(20,15,35,.5);
+    }
+
+    .music-card h3 {
+      font-family: 'Press Start 2P', monospace;
+      color: #e083ff;
+      margin-bottom: 20px;
+      font-size: 17px;
+    }
+
+    .music-card p {
+      color: #aaa5b5;
+      line-height: 1.9;
+    }
+
+    /* OBSESSION */
+
+    .obsession {
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,.05);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+
+    .obsession h2 {
+      font-family: 'Press Start 2P', monospace;
+      color: #ff65ca;
+      font-size: clamp(25px,5vw,50px);
+      margin-bottom: 30px;
+      text-shadow: 0 0 20px rgba(255,70,190,.5);
+    }
+
+    .obsession p {
+      color: #bdb8c8;
+      line-height: 2;
+    }
+
+    /* FIND PIXEL */
+
+    .find-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .find-card {
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.025);
+    }
+
+    .find-card h3 {
+      margin-bottom: 15px;
+      color: #b56cff;
+    }
+
+    .find-card p {
+      color: #aaa5b5;
+      line-height: 1.8;
+      font-size: 12px;
+    }
+
+    /* FANDOM */
+
+    .fandom {
+      text-align: center;
+      padding-bottom: 140px;
+    }
+
+    .fandom-name {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(25px,6vw,60px);
+      color: #a96cff;
+      text-shadow: 0 0 25px rgba(160,80,255,.6);
+      margin: 25px 0;
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      padding: 35px;
+      color: #666274;
+      font-size: 10px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    /* MOBILE */
+
+    @media (max-width:1000px) {
+      .members-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .find-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width:650px) {
+
+      nav {
+        padding: 18px 20px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      section {
+        padding: 80px 20px;
+      }
+
+      .members-grid,
+      .music-box,
+      .find-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-box {
+        padding: 25px;
+      }
+
+      .member {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+
+    <div class="nav-logo">
+      PIXEL
+    </div>
+
+    <ul>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#members">MEMBERS</a></li>
+      <li><a href="#clicked">CLICKED</a></li>
+      <li><a href="#obsession">OBSESSION</a></li>
+      <li><a href="#find">FIND US</a></li>
+    </ul>
+
+  </nav>
+
+
+  <!-- HERO -->
+
+  <header class="hero">
+
+    <div class="hero-content">
+
+      <div class="pixel-small">
+        WELCOME TO THE PIXEL UNIVERSE
+      </div>
+
+      <h1>PIXEL</h1>
+
+      <p>
+        CLICK IN. ENTER OUR WORLD.
+      </p>
+
+      <a class="hero-button" href="#about">
+        ENTER PIXEL →
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="section-title">
+      WHO IS PIXEL?
+    </h2>
+
+    <div class="about-box">
+
+      <p>
+        PIXEL is an independent girl group based in
+        <span class="color">Malta & Gozo 🇲🇹</span>.
+      </p>
+
+      <p>
+        Four members. Four personalities.
+        One PIXEL universe.
+      </p>
+
+      <p>
+        PIXEL isn't following the traditional K-pop system.
+        We're creating our own identity, our own music,
+        our own style and our own world.
+      </p>
+
+      <p>
+        <span class="color">
+          💜 Group representative color: Purple
+        </span>
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- MEMBERS -->
+
+  <section id="members">
+
+    <h2 class="section-title">
+      MEET PIXEL
+    </h2>
+
+    <p class="section-subtitle">
+      Four different personalities.
+      One group. One universe.
+    </p>
+
+
+    <div class="members-grid">
+
+
+      <!-- JINX -->
+
+      <article
+        class="member"
+        style="
+          --member-color:#459cff;
+          --member-glow:rgba(50,150,255,.5);
+        "
+      >
+
+        <div class="member-number">
+          01
+        </div>
+
+        <div class="member-initial">
+          J
+        </div>
+
+        <h3>
+          JINX
+        </h3>
+
+        <div class="member-role">
+          💙 MAIN RAPPER<br>
+          🐣 MAKNAE
+        </div>
+
+        <ul class="member-info">
+
+          <li>
+            ⚡ <strong>Color:</strong>
+            Electric Blue
+          </li>
+
+          <li>
+            🖤 <strong>Hair:</strong>
+            Black
+          </li>
+
+          <li>
+            📍 <strong>From:</strong>
+            Gozo
+          </li>
+
+          <li>
+            💻 Techy member
+          </li>
+
+          <li>
+            😂 Funniest member
+          </li>
+
+          <li>
+            ✂️ Shortest hair
+          </li>
+
+        </ul>
+
+      </article>
+
+
+      <!-- MYMY -->
+
+      <article
+        class="member"
+        style="
+          --member-color:#b66cff;
+          --member-glow:rgba(170,80,255,.5);
+        "
+      >
+
+        <div class="member-number">
+          02
+        </div>
+
+        <div class="member-initial">
+          M
+        </div>
+
+        <h3>
+          MYMY
+        </h3>
+
+        <div class="member-role">
+          💜 ALL-ROUNDER
+        </div>
+
+        <ul class="member-info">
+
+          <li>
+            💜 <strong>Color:</strong>
+            Purple
+          </li>
+
+          <li>
+            📍 <strong>From:</strong>
+            Malta
+          </li>
+
+          <li>
+            🇬🇧 Half English
+          </li>
+
+          <li>
+            👑 Oldest member
+          </li>
+
+          <li>
+            💇‍♀️ Straight hair
+          </li>
+
+          <li>
+            🖤 Dark hair
+          </li>
+
+        </ul>
+
+      </article>
+
+
+      <!-- SOSO -->
+
+      <article
+        class="member"
+        style="
+          --member-color:#ff69c8;
+          --member-glow:rgba(255,70,190,.5);
+        "
+      >
+
+        <div class="member-number">
+          03
+        </div>
+
+        <div class="member-initial">
+          S
+        </div>
+
+        <h3>
+          SOSO
+        </h3>
+
+        <div class="member-role">
+          🩷 LEADER<br>
+          🎤 MAIN VOCALIST
+        </div>
+
+        <ul class="member-info">
+
+          <li>
+            🩷 <strong>Color:</strong>
+            Pink
+          </li>
+
+          <li>
+            📍 <strong>From:</strong>
+            Malta
+          </li>
+
+          <li>
+            🧸 Big but soft
+          </li>
+
+          <li>
+            🖤 Soft black hair
+          </li>
+
+          <li>
+            〰️ Touch of curls
+          </li>
+
+          <li>
+            💇‍♀️ Longest hair
+          </li>
+
+        </ul>
+
+      </article>
+
+
+      <!-- KARKAR -->
+
+      <article class="member karkar">
+
+        <div class="new-badge">
+          NEW
+        </div>
+
+        <div class="member-number">
+          04
+        </div>
+
+        <div class="member-initial">
+          K
+        </div>
+
+        <h3>
+          KARKAR
+        </h3>
+
+        <div class="real-name">
+          Real name: Karen
+        </div>
+
+        <div class="member-role">
+          🩵 MAIN DANCER
+        </div>
+
+        <ul class="member-info">
+
+          <li>
+            📍 <strong>From:</strong>
+            Gozo
+          </li>
+
+          <li>
+            🐣 <strong>Youngest:</strong>
+            Unofficial
+          </li>
+
+          <li>
+            🖤 <strong>Hair:</strong>
+            Straight black
+          </li>
+
+          <li>
+            📏 <strong>Height:</strong>
+            Shortest member
+          </li>
+
+          <li>
+            💃 Main dancer
+          </li>
+
+        </ul>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- CLICKED -->
+
+  <section id="clicked">
+
+    <h2 class="section-title">
+      CLICKED
+    </h2>
+
+    <p class="section-subtitle">
+      The upcoming PIXEL project.
+    </p>
+
+    <div class="music-box">
+
+      <div class="music-card">
+
+        <h3>
+          CLICKED
+        </h3>
+
+        <p>
+          💜 Digital dreams<br>
+          🖱️ Clicks<br>
+          🌈 Color<br>
+          💻 Internet-inspired visuals<br>
+          ✨ PIXEL chaos
+        </p>
+
+      </div>
+
+      <div class="music-card">
+
+        <h3>
+          PIXEL SOUND
+        </h3>
+
+        <p>
+          A colorful mix of personalities,
+          energy and digital-inspired creativity.
+          Four members bringing their own style
+          into one PIXEL universe.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- OBSESSION -->
+
+  <section id="obsession" class="obsession">
+
+    <h2>
+      OBSESSION
+    </h2>
+
+    <p>
+      The whole school likes PIXEL.<br>
+      The whole school knows PIXEL.<br><br>
+      And now... everyone is obsessed. 👀
+    </p>
+
+  </section>
+
+
+  <!-- FIND PIXEL -->
+
+  <section id="find">
+
+    <h2 class="section-title">
+      FIND PIXEL
+    </h2>
+
+    <div class="find-grid">
+
+      <div class="find-card">
+
+        <h3>
+          💙 JINX
+        </h3>
+
+        <p>
+          🎮 Scratch<br>
+          🎮 Roblox<br>
+          Roblox display name:
+          <strong>jeanine 3</strong>
+        </p>
+
+      </div>
+
+
+      <div class="find-card">
+
+        <h3>
+          💜 MYMY
+        </h3>
+
+        <p>
+          🎮 Scratch<br>
+          🎮 Roblox — myasecrets7<br>
+          YouTube — mymy_obsession
+        </p>
+
+      </div>
+
+
+      <div class="find-card">
+
+        <h3>
+          🩵 KARKAR
+        </h3>
+
+        <p>
+          New PIXEL member.<br><br>
+
+          Real name: Karen.<br>
+          Main dancer.<br>
+          From Gozo.<br>
+          Youngest member — unofficial.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FANDOM -->
+
+  <section class="fandom">
+
+    <h2 class="section-title">
+      CLICKZ
+    </h2>
+
+    <p>
+      The PIXEL fandom name is currently
+      not officially decided.
+    </p>
+
+    <div class="fandom-name">
+      CLICKZ?
+    </div>
+
+    <p>
+      But maybe you're already a CLICKZ. 👀💜
+    </p>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      PIXEL
+    </p>
+
+    <p>
+      Malta & Gozo 🇲🇹
+    </p>
+
+    <br>
+
+    <p>
+      © 2026 PIXEL
+    </p>
+
+  </footer>
+
+
+  <script>
+
+    /* MEMBER ENTRANCE ANIMATION */
+
+    const members =
+      document.querySelectorAll('.member');
+
+    const observer =
+      new IntersectionObserver(
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              entry.target.style.opacity = "1";
+
+              entry.target.style.transform =
+                "translateY(0)";
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.15
+        }
+      );
+
+
+    members.forEach(member => {
+
+      member.style.opacity = "0";
+
+      member.style.transform =
+        "translateY(30px)";
+
+      member.style.transition =
+        "opacity .7s ease, transform .7s ease, border-color .35s, box-shadow .35s";
+
+      observer.observe(member);
+
+    });
+
+
+    console.log(
+      "💜 PIXEL universe loaded — KARKAR has joined!"
+    );
+
+  </script>
+
+</body>
+</html>
+```
